@@ -4,6 +4,7 @@ import { TestService } from './testservice';
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { Component } from '@angular/core';
+import { vi } from 'vitest';
 
 
 describe('App', () => {
@@ -29,7 +30,7 @@ describe('App', () => {
   });
 
     it('should call the service fullName() when Submit button is clicked', () => {
-    const fullNameSpy = spyOn(testService, 'fullName').and.callThrough();
+    const fullNameSpy = vi.spyOn(testService, 'fullName');
 
     component.firstName = 'Jane';
     component.lastName = 'Smith';
